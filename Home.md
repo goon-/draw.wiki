@@ -17,7 +17,6 @@
 	11. application server has to notify other users' clients about the changes made by a user and these changes have to be reflected on theirdrawing areas
 	12. all changes (including user's own) have to be applied in the same order as the server receives them
 3. drawing tools
-	3.1. pencil
-		when pencil is selected from the tool box
-		3.1.1. user can click on the drawing area to change the color of a single pixel under the cursor to currently selected color
-		3.1.2. user can click and drag the cursor across the drawing area to change the color of every pixel under the cursor to currently selected color
+	1. pencil
+		1. user can click on the drawing area to change the color of a single pixel under the cursor to currently selected color
+		2. user can click and drag the cursor across the drawing area to change the color of every pixel under the cursor to currently selected color
