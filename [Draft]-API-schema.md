@@ -120,19 +120,25 @@ Response:
 
 **Path:** `/sessions/{id}/modifications`
 
+**Request parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `atfer` | integer | no | Retrieve only modifications made after the modification with id `after` |
+
 **Response:** JSON representation of array of drawing area modification entities
 
 **Example:**
 
 Request:
 ```
-GET /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e/modifications
+GET /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e/modifications?after=1000
 ```
 Response:
 ```
 [
  {
-  "id": 1,
+  "id": 1001,
   "type": "line",
   "params": {
    "x1": 0,
