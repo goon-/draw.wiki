@@ -71,13 +71,13 @@
 
 **Request body:** JSON representation of new session entity.
 
-**Response:** JSON representation of newly created session.
+**Response body:** JSON representation of newly created session.
 
 **Example:**
 
 Request:
 ```
-POST /sessions
+POST /sessions HTTP/1.1
 
 {
  "drawingAreaWidth": 2000,
@@ -86,6 +86,8 @@ POST /sessions
 ```
 Response:
 ```
+HTTP/1.1 200 OK
+
 {
  "id": "662c5ec6-7416-11e9-8c23-1681be663d3e",
  "drawingAreaWidth": 2000,
@@ -99,16 +101,18 @@ Response:
 
 **Path:** `/sessions/{id}`
 
-**Response:** JSON representation of session entity with id `{id}`
+**Response body:** JSON representation of session entity with id `{id}`
 
 **Example:**
 
 Request:
 ```
-GET /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e
+GET /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e HTTP/1.1
 ```
 Response:
 ```
+HTTP/1.1 200 OK
+
 {
  "id": "662c5ec6-7416-11e9-8c23-1681be663d3e",
  "drawingAreaWidth": 2000,
@@ -128,16 +132,18 @@ Response:
 |-----------|------|----------|-------------|
 | `atfer` | integer | no | Retrieve only modifications made after the modification with id `after` |
 
-**Response:** JSON representation of array of drawing area modification entities
+**Response body:** JSON representation of array of drawing area modification entities
 
 **Example:**
 
 Request:
 ```
-GET /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e/modifications?after=1000
+GET /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e/modifications?after=1000 HTTP/1.1
 ```
 Response:
 ```
+HTTP/1.1 200 OK
+
 [
  {
   "id": 1001,
@@ -151,6 +157,41 @@ Response:
   }
  }
 ]
+```
+
+### 4. Create drawing area modification
+
+**Verb:** `POST`
+
+**Path:** `/sessions/{id}/modifications`
+
+**Request body:** JSON representation of array of new entities.
+
+**Response code:** `202 Accepted`
+
+**Example:**
+
+Request:
+```
+POST /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e/modifications HTTP/1.1
+
+[
+ {
+  "id": 1001,
+  "type": "line",
+  "params": {
+   "x1": 0,
+   "y1": 0,
+   "x2": 10,
+   "y2": 10,
+   "color": [255, 0, 0]
+  }
+ }
+]
+```
+Response:
+```
+HTTP/1.1 202 Accepted
 ```
 
 ## Error response format
