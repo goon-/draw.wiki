@@ -72,6 +72,13 @@
 
 **Request body:** JSON representation of new session entity.
 
+**Response code:** `201`
+
+**Response headers:**
+
+| Header | Description |
+| `Location` | URL of created entity |
+
 **Response body:** JSON representation of newly created session.
 
 **Example:**
@@ -87,7 +94,8 @@ POST /sessions HTTP/1.1
 ```
 Response:
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 201 Created
+Location: /sessions/662c5ec6-7416-11e9-8c23-1681be663d3e
 
 {
  "id": "662c5ec6-7416-11e9-8c23-1681be663d3e",
@@ -168,7 +176,7 @@ HTTP/1.1 200 OK
 
 **Request body:** JSON representation of array of new entities.
 
-**Response code:** `202 Accepted`
+**Response code:** `202`
 
 **Example:**
 
