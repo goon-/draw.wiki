@@ -77,6 +77,7 @@
 **Response headers:**
 
 | Header | Description |
+|--------|-------------|
 | `Location` | URL of created entity |
 
 **Response body:** JSON representation of newly created session.
