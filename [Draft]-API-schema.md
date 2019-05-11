@@ -1,3 +1,5 @@
+**Issue:** https://github.com/goon-/draw/issues/5
+
 # Requirements
 1. It should be possible to create a new session. When a session is created, the creator should receive a unique indetifier for this session.
 2. It should be possible to retrieve the most recent state of the drawing area for the session with a given identifier. State information should identify the last modification made to the drawing area.
