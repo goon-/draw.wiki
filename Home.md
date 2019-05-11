@@ -1,11 +1,13 @@
 ## Reqs
-1. oining a drawing session
+Version: 2
+1. joining a drawing session
 	1. user must be able to create new drawing session
+		1. when creating a session, user should be able to specify drawing area dimensions
 	2. user must be able to join an existing session by URL
 	3. user must be able to join an existing session by providing session ID
 2. drawing session
 	1. when inside a session, user is presented with a drawing area
-	2. drawing area has unlimited dimensions
+	2. drawing area has dimensions as defined at the moment of its creation
 	3. user can zoom in and out of drawing area
 	4. user can scroll drawing area vertically and horizontally
 	5. drawing area reflects actions of all other users of this drawing session in real time
